@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SubscriptionTier {
+  free
+  pro
+}
+
+enum AttemptMode {
+  practice
+  mock
+}
+
+model User {
+  id             String                 @id @default(cuid())
+  email          String                 @unique
+  fullName       String
+  currentBand    Float                  @default(6)
+  targetBand     Float                  @default(7)
+  subscription   Subscription?
+  writing        WritingPerformance[]
+  reading        ReadingPerformance[]
+  listening      ListeningPerformance[]
+  speaking       SpeakingPerformance[]
+  studyPlans     StudyPlan[]
+  leadCaptures   LeadCapture[]
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+}
+
+model Subscription {
+  id                String            @id @default(cuid())
+  userId            String            @unique
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier              SubscriptionTier  @default(free)
+  stripeCustomerId  String?
+  stripePriceId     String?
+  status            String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+}
+
+model WritingPerformance {
+  id                 String      @id @default(cuid())
+  userId             String
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode               AttemptMode
+  taskType           String
+  essay              String      @db.Text
+  taskResponse       Float
+  coherenceCohesion  Float
+  lexicalResource    Float
+  grammarAccuracy    Float
+  predictedBand      Float
+  strengths          String[]
+  improvements       String[]
+  suggestedParagraph String      @db.Text
+  createdAt          DateTime    @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model ReadingPerformance {
+  id                 String      @id @default(cuid())
+  userId             String
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode               AttemptMode
+  score              Int
+  totalQuestions     Int
+  predictedBand      Float
+  tfngAccuracy       Float
+  weakestQuestionType String
+  questionTypeScores Json
+  createdAt          DateTime    @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model ListeningPerformance {
+  id                String      @id @default(cuid())
+  userId            String
+  user              User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode              AttemptMode
+  score             Int
+  totalQuestions    Int
+  predictedBand     Float
+  spellingErrors    Int
+  weaknessArea      String
+  createdAt         DateTime    @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model SpeakingPerformance {
+  id              String      @id @default(cuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode            AttemptMode
+  prompt          String
+  transcript      String      @db.Text
+  fluency         Float
+  lexicalResource Float
+  grammar         Float
+  pronunciation   Float
+  fillerWordCount Int
+  predictedBand   Float
+  createdAt       DateTime    @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model StudyPlan {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  inputPayload Json
+  weeksPayload Json
+  createdAt    DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model LeadCapture {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email     String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}

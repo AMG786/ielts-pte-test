@@ -1,0 +1,21 @@
+<svg width="900" height="520" viewBox="0 0 900 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="520" rx="24" fill="#F2FCF7"/>
+  <rect x="56" y="58" width="788" height="404" rx="22" fill="#FFFFFF" stroke="#CBEFDB"/>
+
+  <rect x="90" y="94" width="720" height="90" rx="16" fill="#ECFDF5" stroke="#D1FAE5"/>
+  <rect x="116" y="130" width="510" height="12" rx="6" fill="#34D399"/>
+  <circle cx="664" cy="136" r="16" fill="#10B981"/>
+  <polygon points="658,127 658,145 672,136" fill="white"/>
+
+  <rect x="90" y="206" width="360" height="220" rx="16" fill="#F7FEFA" stroke="#D1FAE5"/>
+  <rect x="112" y="236" width="316" height="12" rx="6" fill="#DCFCE7"/>
+  <rect x="112" y="260" width="316" height="12" rx="6" fill="#DCFCE7"/>
+  <rect x="112" y="284" width="316" height="12" rx="6" fill="#DCFCE7"/>
+  <rect x="112" y="308" width="316" height="12" rx="6" fill="#DCFCE7"/>
+  <rect x="112" y="332" width="284" height="12" rx="6" fill="#DCFCE7"/>
+
+  <rect x="470" y="206" width="340" height="220" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="494" y="234" width="292" height="42" rx="10" fill="#ECFDF5"/>
+  <rect x="494" y="288" width="292" height="42" rx="10" fill="#ECFEFF"/>
+  <rect x="494" y="342" width="292" height="56" rx="10" fill="#F0FDF4"/>
+</svg>

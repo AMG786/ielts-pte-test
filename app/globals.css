@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --background: 220 36% 96%;
+  --foreground: 222 27% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 27% 13%;
+  --primary: 232 63% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 199 37% 91%;
+  --secondary-foreground: 222 24% 13%;
+  --accent: 170 43% 91%;
+  --accent-foreground: 166 55% 23%;
+  --muted: 215 18% 93%;
+  --muted-foreground: 220 17% 26%;
+  --border: 220 20% 87%;
+  --input: 220 20% 87%;
+  --ring: 232 63% 50%;
+  --radius: 1rem;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(
+      circle at 12% 10%,
+      rgba(84, 103, 226, 0.2),
+      transparent 36%
+    ),
+    radial-gradient(
+      circle at 88% 3%,
+      rgba(33, 195, 169, 0.16),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 52% 100%,
+      rgba(249, 191, 107, 0.12),
+      transparent 32%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(248, 251, 255, 0.95) 0%,
+      rgba(240, 247, 252, 0.95) 100%
+    );
+  background-size:
+    170% 170%,
+    170% 170%,
+    170% 170%,
+    100% 100%;
+  animation: ambient-drift 22s ease-in-out infinite alternate;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  color: hsl(222 29% 11%);
+}
+
+p,
+li,
+label,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+}
+
+p {
+  line-height: 1.65;
+}
+
+@keyframes ambient-drift {
+  0% {
+    background-position:
+      0% 0%,
+      100% 0%,
+      50% 100%,
+      0 0;
+  }
+  50% {
+    background-position:
+      12% 8%,
+      86% 4%,
+      45% 95%,
+      0 0;
+  }
+  100% {
+    background-position:
+      4% 3%,
+      94% 2%,
+      58% 98%,
+      0 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+@layer components {
+  .animate-in {
+    animation: fade-in 500ms ease-out both;
+  }
+
+  .animate-in-up {
+    animation: fade-in-up 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .interactive-lift {
+    transition:
+      transform 260ms ease,
+      box-shadow 260ms ease,
+      border-color 260ms ease,
+      background-color 200ms ease;
+  }
+
+  .interactive-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 44px -28px rgba(14, 37, 85, 0.36);
+    border-color: rgba(79, 99, 214, 0.26);
+  }
+
+  .interactive-lift:active {
+    transform: translateY(0);
+  }
+
+  .title-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #263275 0%,
+      #3858d3 45%,
+      #169c86 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-card {
+    @apply interactive-lift rounded-2xl border border-slate-200/85 bg-white/85 shadow-[0_12px_42px_-26px_rgba(15,23,42,0.45)] backdrop-blur;
+  }
+
+  .section-title {
+    @apply text-xl font-semibold tracking-tight text-slate-900;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-slate-700;
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .locked-overlay {
+    @apply absolute inset-0 rounded-2xl bg-gradient-to-b from-white/75 to-slate-100/90 backdrop-blur-sm;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}
